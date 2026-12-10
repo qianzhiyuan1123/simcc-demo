@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "note": "两种运行方式：现状（储能仅应急备用）与本研究（保留线内调度）。除此之外的方案已整体废弃，不得再出现。",
+    "source": "仿真模型_96点典型日数据.csv（96 点、15 分钟一步，江苏居民峰谷电价）",
+    "typical_day": "9 月高峰典型日，96 点、15 分钟一步"
+  },
+  "reserve_line": {
+    "reserve_kwh": 119.57,
+    "reserve_pct": 55.61,
+    "daily_usable_kwh": 95.43,
+    "core_load_kw": 25,
+    "backup_h": 4,
+    "efficiency": 0.92,
+    "safety_margin": 1.1,
+    "core_loads": ["医务室", "应急照明", "水泵", "信息机房"],
+    "note": "保留线 = 25kW × 4h ÷ 0.92 × 1.10 = 119.57 kWh，占 215 kWh 的 55.61%，日常可调度 95.43 kWh"
+  },
+  "strategies": {
+    "base": {
+      "key": "base",
+      "name": "现状（仅应急备用）",
+      "grid_kwh_day": 2866.1,
+      "cost_yuan_day": 1328.55,
+      "co2_kg_day": 1670.06,
+      "peak_kw": 335.0,
+      "self_use_pct": 78.7,
+      "backup_h": 7.91,
+      "backup_ok": true,
+      "note": "储能满电待命，不参与日常调度"
+    },
+    "study": {
+      "key": "study",
+      "name": "本研究（保留线内调度）",
+      "grid_kwh_day": 2778.3,
+      "cost_yuan_day": 1279.56,
+      "co2_kg_day": 1618.93,
+      "peak_kw": 280.5,
+      "self_use_pct": 81.8,
+      "backup_h": 4.40,
+      "backup_ok": true,
+      "note": "保留约束始终不放松；日常放电条件触发：只有充电能全部由午间光伏富余承担时才放电"
+    }
+  },
+  "delta_vs_base": {
+    "grid_kwh_day": -87.8,
+    "cost_yuan_day": -48.99,
+    "co2_kg_day": -51.13,
+    "peak_kw": -54.5,
+    "discharge_kwh_day": 87.8,
+    "cycle_loss_yuan_day": 30.7,
+    "net_yuan_day": 18.3,
+    "note": "本研究相对现状：日减外购 87.8 kWh、日省 48.99 元、日减碳 51.13 kg、削峰 54.5 kW；扣损耗 30.7 元/日后净 18.3 元/日"
+  },
+  "annual": {
+    "annual_days": 250,
+    "save_kwh": 22000,
+    "save_co2_t": 12.8,
+    "note": "按 250 教学日年化：年省电约 22,000 kWh、年减碳约 12.8 吨"
+  }
+}
